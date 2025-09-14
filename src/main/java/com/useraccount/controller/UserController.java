@@ -1,6 +1,5 @@
 package com.useraccount.controller;
 
-import java.util.ArrayList;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -17,10 +16,10 @@ public class UserController {
 
 	@Autowired
 	public UserService userService;
-	
+
 	@RequestMapping(value = "/", method = RequestMethod.GET)
 	@ResponseBody
-	public List<UserAccount> getAllUserAccount(){
+	public List<UserAccount> getAllUserAccount() {
 		return userService.getAllUserAccounts();
 	}
 }

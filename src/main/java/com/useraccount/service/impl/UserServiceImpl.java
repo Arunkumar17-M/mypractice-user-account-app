@@ -1,7 +1,7 @@
 package com.useraccount.service.impl;
 
 import java.util.List;
-import java.util.Objects;
+import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -14,37 +14,50 @@ import com.useraccount.service.UserService;
 public class UserServiceImpl implements UserService{
 	
 	@Autowired
-	public UserAccountRepository userRepo;
-
+	private UserAccountRepository userAccRepo;
+	
 	@Override
-	public String saveOrUpdateUserAccount(UserAccount userAcc) {
-		
-		// this is ok but no need of more function but good approach.
-		// didn't done code for add new object because the id is not auto generative so will not be object creation.
-		return Objects.nonNull(userRepo.save(userAcc))? "Success" : "Failed";
+	public String saveOrUpdateUserAcc(UserAccount userAcc) {
+		Integer userId = userAcc.getUserId();
+		userAccRepo.save(userAcc);
+		if(userId == null) 
+			return "User Record Saved";
+		else
+			return "User Record Updated";
 	}
 
 	@Override
 	public List<UserAccount> getAllUserAccounts() {
-		return userRepo.findAll();
+		return userAccRepo.findAll();
 	}
 
 	@Override
-	public UserAccount getUserAccount(int userId) {
-		return userRepo.findById(userId).get();
+	public UserAccount getUserAcc(Integer userId) {
+		Optional<UserAccount> findById = userAccRepo.findById(userId);
+		if(findById.isPresent())
+			return findById.get();
+		return null;
 	}
 
 	@Override
-	public boolean deleteUserAcc(int userId) {
-		return userRepo.deleteById(userId); // there will not be boolean if fail then there will be error we need to use try catch
+	public boolean deleteUserAcc(Integer userId) {
+
+		boolean existsById = userAccRepo.existsById(userId);
+		if(existsById)
+			userAccRepo.deleteById(userId);
+		return false;
 	}
 
 	@Override
-	public boolean updateUserAccStatus(int userId, String status) {
-		//logic is wrong
-		UserAccount userAccount = getUserAccount(userId);
-		userAccount.setActive_sw(status);
-		return userRepo.save(userAccount).equals(userAccount);
+	public boolean updateUserAccStatus(Integer userId, String status) {
+
+		try {
+			userAccRepo.updateUserAccStatus(userId, status);
+			return true;
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+		return false;
 	}
 
 	

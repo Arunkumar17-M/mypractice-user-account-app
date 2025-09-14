@@ -6,14 +6,14 @@ import com.useraccount.entity.UserAccount;
 
 public interface UserService {
 
-	public String saveOrUpdateUserAccount(UserAccount userAcc);
+	public String saveOrUpdateUserAcc(UserAccount userAcc);
 	
 	public List<UserAccount> getAllUserAccounts();
 	
-	public UserAccount getUserAccount(int userId);
+	public UserAccount getUserAcc(Integer userId);
 	
-	public boolean deleteUserAcc(int userId);
+	public boolean deleteUserAcc(Integer userId);
 	
-	public boolean updateUserAccStatus(int userId, String status);
+	public boolean updateUserAccStatus(Integer userId, String status);
 	
 }
